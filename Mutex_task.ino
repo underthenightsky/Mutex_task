@@ -22,7 +22,7 @@ void TaskA(void *pvParameters) {
 void TaskB(void *pvParameters) {
   while (1) {
     if(Mutex != NULL){
-    if (xSemaphoreTake(Mutex, pdMS_TO_TICKS(100)) == pdTRUE) {
+    if (xSemaphoreTake(Mutex, pdMS_TO_TICKS(100)) ) {
       vSlowPrint("{task b is running}");
       xSemaphoreGive(Mutex);
     }
